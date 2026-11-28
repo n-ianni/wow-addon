@@ -62,8 +62,6 @@ function Module:OnEnable()
 end
 
 function Module:OnDisable()
-    self:UnregisterAllEvents()
-
     channeling = false
     Update()
     ClearOverrideBindings(frame)

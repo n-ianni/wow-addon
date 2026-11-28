@@ -44,6 +44,5 @@ end
 -- ─────────────────────────────────────────────────────────────────────────────────
 
 function Module:OnEnable()  self:RegisterEvent("PLAYER_DEAD") end
-function Module:OnDisable() self:UnregisterAllEvents() end
 
 function Module:PLAYER_DEAD() After(2.5, TryRelease) end

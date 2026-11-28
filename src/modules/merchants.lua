@@ -16,7 +16,6 @@ local CanGuildBankRepair, CanMerchantRepair = _G.CanGuildBankRepair, _G.CanMerch
 -- ─────────────────────────────────────────────────────────────────────────────────
 
 function Module:OnEnable() self:RegisterEvent("PLAYER_INTERACTION_MANAGER_FRAME_SHOW") end
-function Module:OnDisable() self:UnregisterAllEvents() end
 
 function Module:InjectOptions(options)
     options:AddToggle("sell")

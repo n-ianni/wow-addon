@@ -55,11 +55,9 @@ local function GetEnhancements(slotInfo, itemLink)
 
     if slotInfo.gems then
         for i = 1, slotInfo.gems do
-            -- local _, gemLink = Item.GetItemGem(itemLink, i)
-            -- result[#result + 1] = gemLink and IDS.GEM or IDS.MISSING    --Item.GetItemIconByID(gemLink) or IDS.MISSING
             result[#result + 1] = select(2, Item.GetItemGem(itemLink, i))
                 and IDS.GEM
-                or IDS.MISSING      --Item.GetItemIconByID(gemLink) or IDS.MISSING
+                or IDS.MISSING
         end
     end
 
@@ -112,7 +110,4 @@ end
 
 function Module:OnDisable()
     UpdateContainers(false)
-
-    self:UnhookAll()
-    self:UnregisterAllEvents()
 end

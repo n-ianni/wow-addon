@@ -1,5 +1,5 @@
 local _, ns = ...
-local Module = ns.Addon:NewModule("UNITTEXT", "AceEvent-3.0", "AceHook-3.0")
+local Module = ns.Addon:NewModule("UNITTEXT", "AceEvent-3.0")
 
 -- ─────────────────────────────────────────────────────────────────────────────────
 --  Configuration
@@ -151,8 +151,5 @@ function Module:OnEnable()
 end
 
 function Module:OnDisable()
-    self:UnhookAll()
-    self:UnregisterAllEvents()
-
     ResetAll()
 end

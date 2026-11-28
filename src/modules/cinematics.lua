@@ -15,8 +15,6 @@ function Module:OnEnable()
     self:SecureHookScript(CinematicFrame, "OnKeyDown", "SkipCinematic")
 end
 
-function Module:OnDisable() self:UnhookAll() end
-
 function Module:SkipCinematic(frame, key)
     if not key or not SKIP_CONDITIONS[GetBindingAction(key)] then return end
 

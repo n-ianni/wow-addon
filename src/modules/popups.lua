@@ -37,4 +37,3 @@ end
 -- ─────────────────────────────────────────────────────────────────────────────────
 
 function Module:OnEnable() self:SecureHook("StaticPopup_OnShow", OnEvent) end
-function Module:OnDisable() self:UnhookAll() end

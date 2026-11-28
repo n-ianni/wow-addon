@@ -18,7 +18,6 @@ local GetAchievementLink = _G.GetAchievementLink
 -- ─────────────────────────────────────────────────────────────────────────────────
 
 function Module:OnEnable() self:RegisterEvent("PLAYER_ENTERING_WORLD") end
-function Module:OnDisable() self:UnregisterAllEvents() end
 
 function Module:PLAYER_ENTERING_WORLD(_, isInitialLogin)
     if not isInitialLogin then return end

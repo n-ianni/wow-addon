@@ -35,12 +35,11 @@ end
 -- ─────────────────────────────────────────────────────────────────────────────────
 
 function Module:OnEnable() self:RegisterEvent("BANKFRAME_OPENED") end
-function Module:OnDisable() self:UnregisterAllEvents() end
 
 function Module:InjectOptions(options)
     options:AddSlider("depositLimit", {
         min = 0, max = 500000, step = 500, default = 2500,
-        format = function(value) return BreakUpLargeNumbers(value) .. "g" end,
+        format = function(value) return Break(value) .. "g" end,
     })
 end
 

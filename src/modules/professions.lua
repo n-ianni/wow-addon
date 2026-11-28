@@ -72,8 +72,5 @@ function Module:OnEnable()
 end
 
 function Module:OnDisable()
-    self:UnhookAll()
-    self:UnregisterAllEvents()
-
     for _, badge in pairs(badges) do badge:Hide() end
 end
