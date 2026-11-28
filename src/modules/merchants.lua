@@ -8,7 +8,7 @@ local Module = ns.Addon:NewModule("MERCHANTS", "AceEvent-3.0")
 local INTERACTION_TYPE = _G.Enum.PlayerInteractionType.Merchant
 
 local RepairAllItems = _G.RepairAllItems
-local SellAllJunkItems = _G.C_MerchantFrame.SellAllJunkItems
+local Merchant = _G.C_MerchantFrame
 local CanGuildBankRepair, CanMerchantRepair = _G.CanGuildBankRepair, _G.CanMerchantRepair
 
 -- ─────────────────────────────────────────────────────────────────────────────────
@@ -26,7 +26,7 @@ end
 function Module:PLAYER_INTERACTION_MANAGER_FRAME_SHOW(_, interactionType)
     if interactionType ~= INTERACTION_TYPE then return end
 
-    if self.db.sell then SellAllJunkItems() end
+    if self.db.sell then Merchant.SellAllJunkItems() end
     if CanMerchantRepair() then
         if self.db.repairGuild and CanGuildBankRepair() then RepairAllItems(true) end
         if self.db.repairPersonal then RepairAllItems(false) end

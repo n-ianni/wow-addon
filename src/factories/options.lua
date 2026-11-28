@@ -1,6 +1,10 @@
 local addonName, ns = ...
 local L = LibStub("AceLocale-3.0"):GetLocale(addonName)
 
+local Settings                        = _G.Settings
+local CreateSettingsButtonInitializer = _G.CreateSettingsButtonInitializer
+local MinimalSliderWithSteppersMixin  = _G.MinimalSliderWithSteppersMixin
+
 local Options = {}
 Options.__index = Options
 ns.Options = Options
@@ -15,7 +19,7 @@ local function Register(self, key, valueType, default, label, onChange)
     if db[key] == nil then db[key] = default end
 
     local variable = ("%s_%s_%s"):format(addonName, self.module:GetName(), key)
-    local setting = _G.Settings.RegisterAddOnSetting(self.category, variable, key, db, valueType, label, default)
+    local setting = Settings.RegisterAddOnSetting(self.category, variable, key, db, valueType, label, default)
 
     if onChange then
         setting:SetValueChangedCallback(function(_, value) onChange(value) end)
@@ -26,20 +30,20 @@ end
 
 function Options:New(module, page, label, desc)
     local db = module.db
-    local self = setmetatable({
+    local options = setmetatable({
         module    = module,
         db        = db,
         category  = page.category,
         layout    = page.layout,
         isEnabled = function() return db.enabled end,
-    }, Options)
+    }, self)
 
-    local setting = Register(self, "enabled", "boolean", false, label, function(value)
+    local setting = Register(options, "enabled", "boolean", false, label, function(value)
         if value then module:Enable() else module:Disable() end
     end)
-    self.parent = _G.Settings.CreateCheckbox(page.category, setting, desc)
+    options.parent = Settings.CreateCheckbox(page.category, setting, desc)
 
-    return self
+    return options
 end
 
 -- Every Add* method takes (key, spec); spec is optional for toggles and keybinds.
@@ -51,7 +55,7 @@ function Options:AddToggle(key, spec)
     spec = spec or {}
     local label, desc = Text(key)
     local setting = Register(self, key, "boolean", spec.default or false, label, spec.onChange)
-    local initializer = _G.Settings.CreateCheckbox(self.category, setting, desc)
+    local initializer = Settings.CreateCheckbox(self.category, setting, desc)
     initializer:SetParentInitializer(self.parent, self.isEnabled)
 end
 
@@ -59,10 +63,10 @@ function Options:AddSlider(key, spec)
     local label, desc = Text(key)
     local setting = Register(self, key, "number", spec.default or spec.min, label, spec.onChange)
 
-    local slider = _G.Settings.CreateSliderOptions(spec.min, spec.max, spec.step)
-    slider:SetLabelFormatter(_G.MinimalSliderWithSteppersMixin.Label.Right, spec.format)
+    local slider = Settings.CreateSliderOptions(spec.min, spec.max, spec.step)
+    slider:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, spec.format)
 
-    local initializer = _G.Settings.CreateSlider(self.category, setting, slider, desc)
+    local initializer = Settings.CreateSlider(self.category, setting, slider, desc)
     initializer:SetParentInitializer(self.parent, self.isEnabled)
 end
 
@@ -77,8 +81,8 @@ function Options:AddKeybind(key, spec)
     end
 
     local initializer
-    initializer = _G.CreateSettingsButtonInitializer(label, Label(), function(button)
-        ns.CaptureKey(function(value)
+    initializer = CreateSettingsButtonInitializer(label, Label(), function(button)
+        ns:CaptureKey(function(value)
             db[key] = value
 
             local text = Label()

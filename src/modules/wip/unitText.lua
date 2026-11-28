@@ -14,6 +14,7 @@ local CONFIG = {
 -- ─────────────────────────────────────────────────────────────────────────────────
 
 local TEXT_KEYS = { "TextString", "LeftText", "RightText" }
+local STEP_CURVE = _G.Enum.LuaCurveType.Step
 
 local EVENTS = {
     "UNIT_HEALTH",
@@ -71,6 +72,7 @@ local UnitExists = _G.UnitExists
 local UnitPowerType = _G.UnitPowerType
 local UnitHealthPercent = _G.UnitHealthPercent
 local UnitPowerPercent = _G.UnitPowerPercent
+local CurveUtil = _G.C_CurveUtil
 
 local visibilityCurve
 
@@ -82,8 +84,8 @@ local visibilityCurve
 -- Instead, a step curve converts the percentage into an alpha (1 = show, 0 = hide)
 -- which is then passed straight to SetAlpha.
 local function BuildCurve()
-    local curve = _G.C_CurveUtil.CreateCurve()
-    curve:SetType(_G.Enum.LuaCurveType.Step)
+    local curve = CurveUtil.CreateCurve()
+    curve:SetType(STEP_CURVE)
     curve:AddPoint(0, 1)
     curve:AddPoint(CONFIG.THRESHOLD / 100 + 0.0001, 0)
     return curve
@@ -127,7 +129,7 @@ local function ResetAll()
     end
 end
 
-local function OnUnitEvent(_, unit)
+local function OnUnitEvent(unit)
     local resolvers = UNITS[unit]
     if resolvers then UpdateUnit(unit, resolvers) end
 end
@@ -139,13 +141,7 @@ end
 function Module:OnEnable()
     visibilityCurve = BuildCurve()
 
-    for _, event in ipairs(EVENTS) do
-        if event:find("^UNIT_") and event ~= "UNIT_TARGET" then
-            self:RegisterEvent(event, OnUnitEvent)
-        else
-            self:RegisterEvent(event, UpdateAll)
-        end
-    end
+    for _, event in ipairs(EVENTS) do self:RegisterEvent(event) end
 
     UpdateAll()
 end
@@ -153,3 +149,17 @@ end
 function Module:OnDisable()
     ResetAll()
 end
+
+function Module:UNIT_HEALTH(_, unit)         OnUnitEvent(unit) end
+function Module:UNIT_MAXHEALTH(_, unit)      OnUnitEvent(unit) end
+function Module:UNIT_POWER_UPDATE(_, unit)   OnUnitEvent(unit) end
+function Module:UNIT_POWER_FREQUENT(_, unit) OnUnitEvent(unit) end
+function Module:UNIT_MAXPOWER(_, unit)       OnUnitEvent(unit) end
+function Module:UNIT_DISPLAYPOWER(_, unit)   OnUnitEvent(unit) end
+function Module:UNIT_PET(_, unit)            OnUnitEvent(unit) end
+
+function Module:UNIT_TARGET()            UpdateAll() end
+function Module:PLAYER_TARGET_CHANGED()  UpdateAll() end
+function Module:PLAYER_FOCUS_CHANGED()   UpdateAll() end
+function Module:PLAYER_ENTERING_WORLD()  UpdateAll() end
+function Module:NAME_PLATE_UNIT_ADDED()  UpdateAll() end

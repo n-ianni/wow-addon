@@ -7,6 +7,7 @@ local _, ns = ...
 local BADGE_SIZE = 20
 local EMPTY = ""
 
+local CreateColor = _G.CreateColor
 local CreateFrame = _G.CreateFrame
 
 local Frames = {}
@@ -18,8 +19,8 @@ ns.Frames = Frames
 -- ─────────────────────────────────────────────────────────────────────────────────
 
 local function GetBackgroundTexture(parent)
-    local min = _G.CreateColor(0, 0, 0, 1)
-    local max = _G.CreateColor(0, 0, 0, 0)
+    local min = CreateColor(0, 0, 0, 1)
+    local max = CreateColor(0, 0, 0, 0)
     local texture = parent:CreateTexture(nil, "BACKGROUND")
     texture:SetAllPoints()
     texture:SetColorTexture(1, 1, 1, 1)

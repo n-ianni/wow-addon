@@ -16,7 +16,7 @@ local FISHING_SPELLS = {
     [7620]   = true,
 }
 
-local After = _G.C_Timer.After
+local Timer = _G.C_Timer
 local GetCVar, SetCVar = _G.GetCVar, _G.SetCVar
 local InCombatLockdown = _G.InCombatLockdown
 local SetOverrideBinding = _G.SetOverrideBinding
@@ -49,14 +49,21 @@ local function Update()
     end
 end
 
+local function OnChannel(event, unit, spellID)
+    if unit ~= UNIT or not FISHING_SPELLS[spellID] then return end
+
+    channeling = event == "UNIT_SPELLCAST_CHANNEL_START"
+    if channeling then Update() else Timer.After(0.5, Update) end
+end
+
 -- ─────────────────────────────────────────────────────────────────────────────────
 --  Module Functions
 -- ─────────────────────────────────────────────────────────────────────────────────
 
 function Module:OnEnable()
-    self:RegisterEvent("UNIT_SPELLCAST_CHANNEL_START", "OnChannel")
-    self:RegisterEvent("UNIT_SPELLCAST_CHANNEL_STOP", "OnChannel")
-    self:RegisterEvent("PLAYER_REGEN_ENABLED", Update)
+    self:RegisterEvent("UNIT_SPELLCAST_CHANNEL_START")
+    self:RegisterEvent("UNIT_SPELLCAST_CHANNEL_STOP")
+    self:RegisterEvent("PLAYER_REGEN_ENABLED")
 
     Update()
 end
@@ -73,9 +80,7 @@ function Module:InjectOptions(options)
     })
 end
 
-function Module:OnChannel(event, unit, _, spellID)
-    if unit ~= UNIT or not FISHING_SPELLS[spellID] then return end
+function Module:PLAYER_REGEN_ENABLED() Update() end
 
-    channeling = event == "UNIT_SPELLCAST_CHANNEL_START"
-    if channeling then Update() else After(0.5, Update) end
-end
+function Module:UNIT_SPELLCAST_CHANNEL_START(event, unit, _, spellID) OnChannel(event, unit, spellID) end
+function Module:UNIT_SPELLCAST_CHANNEL_STOP(event, unit, _, spellID)  OnChannel(event, unit, spellID) end

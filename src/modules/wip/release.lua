@@ -17,10 +17,10 @@ local INSTANCES = {
     interior     = true,        -- Inside a player house
 }
 
-local After             = _G.C_Timer.After
-local GetSelfResOptions = _G.C_DeathInfo.GetSelfResurrectOptions
+local DeathInfo         = _G.C_DeathInfo
 local IsInInstance      = _G.IsInInstance
 local RepopMe           = _G.RepopMe
+local Timer             = _G.C_Timer
 local UnitIsDeadOrGhost = _G.UnitIsDeadOrGhost
 
 -- ─────────────────────────────────────────────────────────────────────────────────
@@ -35,7 +35,7 @@ end
 local function TryRelease()
     if not UnitIsDeadOrGhost(PLAYER) or not AutoReleaseEnabled() then return end
 
-    local options = GetSelfResOptions()
+    local options = DeathInfo.GetSelfResurrectOptions()
     if not options or #options == 0 then RepopMe() end
 end
 
@@ -45,4 +45,4 @@ end
 
 function Module:OnEnable()  self:RegisterEvent("PLAYER_DEAD") end
 
-function Module:PLAYER_DEAD() After(2.5, TryRelease) end
+function Module:PLAYER_DEAD() Timer.After(2.5, TryRelease) end

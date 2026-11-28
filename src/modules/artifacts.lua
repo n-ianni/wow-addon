@@ -8,7 +8,7 @@ local Module = ns.Addon:NewModule("ARTIFACTS")
 local UNDERLIGHT_ANGLER_ID = 133755
 
 local ArtifactUI = _G.C_ArtifactUI
-local CachedCallback = _G.C_ArtifactUI.GetArtifactTier
+local CachedCallback = ArtifactUI.GetArtifactTier
 
 -- ─────────────────────────────────────────────────────────────────────────────────
 --  Local Functions

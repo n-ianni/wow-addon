@@ -6,6 +6,7 @@ local Module = ns.Addon:NewModule("BANKERS", "AceEvent-3.0")
 -- ─────────────────────────────────────────────────────────────────────────────────
 
 local BANK_TYPE = _G.Enum.BankType.Account
+local COPPER_PER_GOLD = _G.COPPER_PER_GOLD
 
 local Bank = _G.C_Bank
 local Break = _G.BreakUpLargeNumbers
@@ -22,7 +23,7 @@ local function DepositFunds(gold)
         return
     end
 
-    local excess = GetMoney() - gold * _G.COPPER_PER_GOLD
+    local excess = GetMoney() - gold * COPPER_PER_GOLD
 
     if excess > 0 then
         Bank.DepositMoney(BANK_TYPE, excess)

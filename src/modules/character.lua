@@ -37,6 +37,8 @@ local SLOTS = {
 local Item = _G.C_Item
 local GetInventoryItemLink = _G.GetInventoryItemLink
 local GetDetailedItemLevelInfo = _G.GetDetailedItemLevelInfo
+local CharacterFrame = _G.CharacterFrame
+local strsplit = _G.strsplit
 
 -- ─────────────────────────────────────────────────────────────────────────────────
 --  Local Functions
@@ -48,7 +50,7 @@ local function GetEnhancements(slotInfo, itemLink)
     local result = {}
 
     if slotInfo.enchant then
-        local _, enchantID = _G.strsplit(":", itemLink:match(ITEM_PATTERN))
+        local _, enchantID = strsplit(":", itemLink:match(ITEM_PATTERN))
         enchantID = tonumber(enchantID) or 0
         result[#result + 1] = enchantID > 0 and IDS.ENCHANT or IDS.MISSING
     end
@@ -69,7 +71,7 @@ local function GetItemLevel(itemLink)
 end
 
 local function UpdateGearInfo()
-    if not _G.CharacterFrame:IsShown() then return end
+    if not CharacterFrame:IsShown() then return end
 
     for slotID, slotInfo in pairs(SLOTS) do
         local link = GetInventoryItemLink(UNIT, slotID)
@@ -104,7 +106,7 @@ end
 function Module:OnEnable()
     UpdateContainers(true)
 
-    self:SecureHookScript(_G.CharacterFrame, "OnShow", UpdateGearInfo)
+    self:SecureHookScript(CharacterFrame, "OnShow", UpdateGearInfo)
     self:RegisterEvent("PLAYER_EQUIPMENT_CHANGED",  UpdateGearInfo)
 end
 

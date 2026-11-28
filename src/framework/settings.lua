@@ -1,6 +1,8 @@
 local addonName, ns = ...
 local L = LibStub("AceLocale-3.0"):GetLocale(addonName)
 
+local Settings = _G.Settings
+
 local SettingsPanel = {}
 ns.SettingsPanel = SettingsPanel
 
@@ -13,14 +15,14 @@ local function SortedModules(addon)
     return list
 end
 
-function SettingsPanel.Build(addon)
-    local root, rootLayout = _G.Settings.RegisterVerticalLayoutCategory(addonName)
+function SettingsPanel:Build(addon)
+    local root, rootLayout = Settings.RegisterVerticalLayoutCategory(addonName)
     local pages = { [L["C_GENERAL"]] = { category = root, layout = rootLayout } }
 
     local function GetPage(name)
         local page = pages[name]
         if not page then
-            local category, layout = _G.Settings.RegisterVerticalLayoutSubcategory(root, name)
+            local category, layout = Settings.RegisterVerticalLayoutSubcategory(root, name)
             page = { category = category, layout = layout }
             pages[name] = page
         end
@@ -34,10 +36,10 @@ function SettingsPanel.Build(addon)
         if module.InjectOptions then module:InjectOptions(options) end
     end
 
-    _G.Settings.RegisterAddOnCategory(root)
+    Settings.RegisterAddOnCategory(root)
     categoryID = root:GetID()
 end
 
 _G[addonName .. "_OnCompartmentClick"] = function()
-    _G.Settings.OpenToCategory(categoryID)
+    Settings.OpenToCategory(categoryID)
 end

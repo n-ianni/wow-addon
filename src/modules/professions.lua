@@ -11,6 +11,11 @@ local HOST = {
     anchor = "PrimaryProfession%dSpellButtonBottomNameFrame",
 }
 
+local EventUtil         = _G.EventUtil
+local GetProfessionInfo = _G.GetProfessionInfo
+local GetProfessions    = _G.GetProfessions
+local ProfSpecs         = _G.C_ProfSpecs
+
 local badges = {}
 
 -- ─────────────────────────────────────────────────────────────────────────────────
@@ -20,8 +25,8 @@ local badges = {}
 local function GetUnspentKnowledge(professionIndex)
     if not professionIndex then return 0 end
 
-    local skillLine = select(7, _G.GetProfessionInfo(professionIndex))
-    local info = skillLine and _G.C_ProfSpecs.GetCurrencyInfoForSkillLine(skillLine)
+    local skillLine = select(7, GetProfessionInfo(professionIndex))
+    local info = skillLine and ProfSpecs.GetCurrencyInfoForSkillLine(skillLine)
 
     return info and info.numAvailable or 0
 end
@@ -46,7 +51,7 @@ local function Update(slot, professionIndex)
 end
 
 local function Refresh()
-    local first, second = _G.GetProfessions()
+    local first, second = GetProfessions()
 
     Update(1, first)
     Update(2, second)
@@ -57,10 +62,10 @@ end
 -- ─────────────────────────────────────────────────────────────────────────────────
 
 function Module:OnEnable()
-    self:RegisterEvent("TRAIT_TREE_CURRENCY_INFO_UPDATED", Refresh)
-    self:RegisterEvent("SKILL_LINES_CHANGED", Refresh)
+    self:RegisterEvent("TRAIT_TREE_CURRENCY_INFO_UPDATED")
+    self:RegisterEvent("SKILL_LINES_CHANGED")
 
-    _G.EventUtil.ContinueOnAddOnLoaded(HOST.addon, function()
+    EventUtil.ContinueOnAddOnLoaded(HOST.addon, function()
         local host = _G[HOST.frame]
 
         if self:IsEnabled() and host and not self:IsHooked(host, "OnShow") then
@@ -74,3 +79,6 @@ end
 function Module:OnDisable()
     for _, badge in pairs(badges) do badge:Hide() end
 end
+
+function Module:SKILL_LINES_CHANGED() Refresh() end
+function Module:TRAIT_TREE_CURRENCY_INFO_UPDATED() Refresh() end

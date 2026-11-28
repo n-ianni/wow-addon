@@ -12,5 +12,5 @@ function addon:OnInitialize()
 end
 
 function addon:OnEnable()
-    ns.SettingsPanel.Build(self)
+    ns.SettingsPanel:Build(self)
 end

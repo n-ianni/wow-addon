@@ -7,12 +7,18 @@ local MODIFIERS = {
     LALT = true, RALT = true, LMETA = true, RMETA = true,
 }
 
+local CreateFrame      = _G.CreateFrame
+local IsAltKeyDown     = _G.IsAltKeyDown
+local IsControlKeyDown = _G.IsControlKeyDown
+local IsShiftKeyDown   = _G.IsShiftKeyDown
+local UIParent         = _G.UIParent
+
 local frame
 
 local function Chord(key)
-    return (_G.IsAltKeyDown() and "ALT-" or "")
-        .. (_G.IsControlKeyDown() and "CTRL-" or "")
-        .. (_G.IsShiftKeyDown() and "SHIFT-" or "")
+    return (IsAltKeyDown() and "ALT-" or "")
+        .. (IsControlKeyDown() and "CTRL-" or "")
+        .. (IsShiftKeyDown() and "SHIFT-" or "")
         .. key
 end
 
@@ -29,7 +35,7 @@ end
 local function GetFrame()
     if frame then return frame end
 
-    frame = _G.CreateFrame("Frame", nil, _G.UIParent)
+    frame = CreateFrame("Frame", nil, UIParent)
     frame:SetSize(420, 70)
     frame:SetPoint("CENTER")
     frame:SetFrameStrata("FULLSCREEN_DIALOG")
@@ -50,7 +56,7 @@ local function GetFrame()
     return frame
 end
 
-function ns.CaptureKey(callback)
+function ns:CaptureKey(callback)
     local f = GetFrame()
     f.callback = callback
     f:Show()
