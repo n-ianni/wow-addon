@@ -10,9 +10,9 @@ local MODIFIERS = {
 local frame
 
 local function Chord(key)
-    return (IsAltKeyDown() and "ALT-" or "")
-        .. (IsControlKeyDown() and "CTRL-" or "")
-        .. (IsShiftKeyDown() and "SHIFT-" or "")
+    return (_G.IsAltKeyDown() and "ALT-" or "")
+        .. (_G.IsControlKeyDown() and "CTRL-" or "")
+        .. (_G.IsShiftKeyDown() and "SHIFT-" or "")
         .. key
 end
 
@@ -29,7 +29,7 @@ end
 local function GetFrame()
     if frame then return frame end
 
-    frame = CreateFrame("Frame", nil, UIParent)
+    frame = _G.CreateFrame("Frame", nil, _G.UIParent)
     frame:SetSize(420, 70)
     frame:SetPoint("CENTER")
     frame:SetFrameStrata("FULLSCREEN_DIALOG")

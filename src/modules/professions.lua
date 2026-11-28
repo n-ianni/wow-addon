@@ -20,8 +20,8 @@ local badges = {}
 local function GetUnspentKnowledge(professionIndex)
     if not professionIndex then return 0 end
 
-    local skillLine = select(7, GetProfessionInfo(professionIndex))
-    local info = skillLine and C_ProfSpecs.GetCurrencyInfoForSkillLine(skillLine)
+    local skillLine = select(7, _G.GetProfessionInfo(professionIndex))
+    local info = skillLine and _G.C_ProfSpecs.GetCurrencyInfoForSkillLine(skillLine)
 
     return info and info.numAvailable or 0
 end
@@ -46,7 +46,7 @@ local function Update(slot, professionIndex)
 end
 
 local function Refresh()
-    local first, second = GetProfessions()
+    local first, second = _G.GetProfessions()
 
     Update(1, first)
     Update(2, second)
@@ -60,7 +60,7 @@ function Module:OnEnable()
     self:RegisterEvent("TRAIT_TREE_CURRENCY_INFO_UPDATED", Refresh)
     self:RegisterEvent("SKILL_LINES_CHANGED", Refresh)
 
-    EventUtil.ContinueOnAddOnLoaded(HOST.addon, function()
+    _G.EventUtil.ContinueOnAddOnLoaded(HOST.addon, function()
         local host = _G[HOST.frame]
 
         if self:IsEnabled() and host and not self:IsHooked(host, "OnShow") then

@@ -22,7 +22,7 @@ local function DepositFunds(gold)
         return
     end
 
-    local excess = GetMoney() - gold * COPPER_PER_GOLD
+    local excess = GetMoney() - gold * _G.COPPER_PER_GOLD
 
     if excess > 0 then
         Bank.DepositMoney(BANK_TYPE, excess)

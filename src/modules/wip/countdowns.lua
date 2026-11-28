@@ -110,7 +110,7 @@ local function OnStaticPopupShow(dialog)
     local timeleft = dialog.timeleft
     local info = dialog.dialogInfo
 
-    if type(timeleft) ~= "number" or issecretvalue(timeleft) or timeleft <= 0
+    if type(timeleft) ~= "number" or _G.issecretvalue(timeleft) or timeleft <= 0
         or (info and info.progressBar) then
         StartBar(dialog, nil)
         return

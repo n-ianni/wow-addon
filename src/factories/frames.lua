@@ -18,8 +18,8 @@ ns.Frames = Frames
 -- ─────────────────────────────────────────────────────────────────────────────────
 
 local function GetBackgroundTexture(parent)
-    local min = CreateColor(0, 0, 0, 1)
-    local max = CreateColor(0, 0, 0, 0)
+    local min = _G.CreateColor(0, 0, 0, 1)
+    local max = _G.CreateColor(0, 0, 0, 0)
     local texture = parent:CreateTexture(nil, "BACKGROUND")
     texture:SetAllPoints()
     texture:SetColorTexture(1, 1, 1, 1)

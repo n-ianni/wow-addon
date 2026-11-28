@@ -15,7 +15,7 @@ local function Register(self, key, valueType, default, label, onChange)
     if db[key] == nil then db[key] = default end
 
     local variable = ("%s_%s_%s"):format(addonName, self.module:GetName(), key)
-    local setting = Settings.RegisterAddOnSetting(self.category, variable, key, db, valueType, label, default)
+    local setting = _G.Settings.RegisterAddOnSetting(self.category, variable, key, db, valueType, label, default)
 
     if onChange then
         setting:SetValueChangedCallback(function(_, value) onChange(value) end)
@@ -37,7 +37,7 @@ function Options:New(module, page, label, desc)
     local setting = Register(self, "enabled", "boolean", false, label, function(value)
         if value then module:Enable() else module:Disable() end
     end)
-    self.parent = Settings.CreateCheckbox(page.category, setting, desc)
+    self.parent = _G.Settings.CreateCheckbox(page.category, setting, desc)
 
     return self
 end
@@ -51,7 +51,7 @@ function Options:AddToggle(key, spec)
     spec = spec or {}
     local label, desc = Text(key)
     local setting = Register(self, key, "boolean", spec.default or false, label, spec.onChange)
-    local initializer = Settings.CreateCheckbox(self.category, setting, desc)
+    local initializer = _G.Settings.CreateCheckbox(self.category, setting, desc)
     initializer:SetParentInitializer(self.parent, self.isEnabled)
 end
 
@@ -59,10 +59,10 @@ function Options:AddSlider(key, spec)
     local label, desc = Text(key)
     local setting = Register(self, key, "number", spec.default or spec.min, label, spec.onChange)
 
-    local slider = Settings.CreateSliderOptions(spec.min, spec.max, spec.step)
-    slider:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, spec.format)
+    local slider = _G.Settings.CreateSliderOptions(spec.min, spec.max, spec.step)
+    slider:SetLabelFormatter(_G.MinimalSliderWithSteppersMixin.Label.Right, spec.format)
 
-    local initializer = Settings.CreateSlider(self.category, setting, slider, desc)
+    local initializer = _G.Settings.CreateSlider(self.category, setting, slider, desc)
     initializer:SetParentInitializer(self.parent, self.isEnabled)
 end
 
@@ -77,7 +77,7 @@ function Options:AddKeybind(key, spec)
     end
 
     local initializer
-    initializer = CreateSettingsButtonInitializer(label, Label(), function(button)
+    initializer = _G.CreateSettingsButtonInitializer(label, Label(), function(button)
         ns.CaptureKey(function(value)
             db[key] = value
 
