@@ -18,6 +18,7 @@ A lightweight quality-of-life addon for World of Warcraft.
 
 ### UI Improvements
 
+- Visualize the time remaining on popups with a progress bar.
 - Display item level and enhancements on the character panel
 - Hide healing indicators on player and pet frames
 - Remove timer and typing restrictions from popups
@@ -32,7 +33,6 @@ A lightweight quality-of-life addon for World of Warcraft.
 ## Backlog
 
 - **Auto-Release:** Auto release on specific conditions.
-- **Countdown indicators:** Add a UI componen to see the time remaining on popups.
 - **Notifications:** Notify of class-specific missing buffs (pets, buffs, perks [healthstones], etc).
 - **Role highlight:** Show healer icon over players in PVP. Green tint for friendly players, red tint for enemies.
 - **Streamer mode:** Show pressed button icons and player stats. Dragable frames.
