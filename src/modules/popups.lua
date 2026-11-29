@@ -2,6 +2,12 @@ local _, ns = ...
 local Module = ns.Addon:NewModule("POPUPS", "AceHook-3.0")
 
 -- ─────────────────────────────────────────────────────────────────────────────────
+--  Local Variables
+-- ─────────────────────────────────────────────────────────────────────────────────
+
+local DELETE_ITEM_CONFIRM_STRING = _G.DELETE_ITEM_CONFIRM_STRING
+
+-- ─────────────────────────────────────────────────────────────────────────────────
 --  Local Functions
 -- ─────────────────────────────────────────────────────────────────────────────────
 
@@ -14,7 +20,7 @@ end
 local function BypassEditBox(popup)
     if popup:GetButton1() then popup:GetButton1():Enable() end
     if popup:GetEditBox() then
-        popup:GetEditBox():SetText(Module.L.DELETE_INPUT)
+        popup:GetEditBox():SetText(DELETE_ITEM_CONFIRM_STRING)
         popup:GetEditBox():Disable()
     end
 end

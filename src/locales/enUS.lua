@@ -79,7 +79,6 @@ L["C_UNITTEXT"]    = "General"
 -- ─────────────────────────────────────────────────────────────────────────────────
 
 L["CUTSCENE_SKIPPED"] = "Cutscene skipped"
-L["DELETE_INPUT"]     = "DELETE"
 L["KEY_CAPTURE"]      = "Press a key (ESC to cancel, DEL to clear)"
 L["KEY_UNBOUND"]      = "Not bound"
 L["UNTRACK"]          = "Untracked"
